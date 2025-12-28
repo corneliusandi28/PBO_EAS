@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Journey</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="topbar">
+        <div class="topbar__inner container">
+            
+            <div class="brand">
+                <div class="brand__icon">🎮</div>
+                <div class="brand__name">GAME JOURNEY</div>
+            </div>
+
+            <div class="nav">
+                <button class="nav__toggle" onclick="toggleMenu()">☰</button>
+                
+                <ul class="nav__list" id="menuList">
+                    <li>
+                        <a href="#" class="nav__link active" onclick="filterCategory('all', this)">BERANDA</a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav__link" onclick="filterCategory('esports', this)">ESPORTS</a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav__link" onclick="filterCategory('review', this)">REVIEW</a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav__link" onclick="filterCategory('konsol', this)">KONSOL</a>
+                    </li>
+                    <li>
+                        <a href="login.html" class="nav__btn">MASUK</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main container">
+        
+        <section class="controls">
+            <div class="controls__left">
+                <div class="field">
+                    <label>PENCARIAN</label>
+                    <input type="text" placeholder="Cari game...">
+                </div>
+                <div class="field">
+                    <label>KATEGORI</label>
+                    <select>
+                        <option>Semua</option>
+                        <option>RPG</option>
+                        <option>FPS</option>
+                        <option>MOBA</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>URUTKAN</label>
+                    <select>
+                        <option>Terbaru</option>
+                        <option>Terpopuler</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn" onclick="searchNews()">CARI</button>
+        </section>
+
+        <div class="section__header" style="margin-top: 40px;">
+            <h2>BERITA TERKINI</h2>
+        </div>
+
+        <div class="grid" id="newsContainer">
+            <div class="card">
+                <div class="card__body">
+                    <h3 class="card__title">Sedang memuat data game...</h3>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Game Journey. All Rights Reserved.</p>
+            <p>Level 1 • Start Your Adventure</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function toggleMenu() {
+            document.getElementById('menuList').classList.toggle('open');
+        }
+    </script>
+</body>
+</html>

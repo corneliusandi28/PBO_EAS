@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Game Journey</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-page">
+
+  <a href="main.html" class="back-btn">⬅ KEMBALI</a>
+
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1 class="auth-title">CONTINUE GAME</h1>
+      <div class="auth-subtitle">Masuk untuk melanjutkan petualangan</div>
+    </div>
+    
+    <div class="auth-body">
+      <form id="loginForm" class="auth-form">
+        <div class="auth-field">
+          <label>EMAIL PLAYER</label>
+          <input type="email" id="email" placeholder="user@gamejourney.com" required>
+        </div>
+        <div class="auth-field">
+          <label>PASSWORD</label>
+          <input type="password" id="password" placeholder="******" required>
+        </div>
+        
+        <button type="submit" class="auth-btn">START GAME (LOGIN)</button>
+      </form>
+
+      <div class="auth-footer">
+        Belum punya akun? <a href="register.html">Buat Save Data Baru</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      try {
+        const btn = document.querySelector('.auth-btn');
+        const originalText = btn.innerText;
+        btn.innerText = "LOADING...";
+        btn.disabled = true;
+
+        const response = await fetch('/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await response.json();
+
+        if (response.ok) {
+          alert('🎮 LOGIN SUKSES! Selamat datang kembali, Player.');
+          window.location.href = 'main.html';
+        } else {
+          alert('❌ GAGAL: ' + data.message);
+          btn.innerText = originalText;
+          btn.disabled = false;
+        }
+      } catch (error) {
+        alert('Server Error / Offline');
+      }
+    });
+  </script>
+</body>
+</html>
